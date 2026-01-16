@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Personalized Meal Planning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://thewholesomefork.com/wp-content/uploads/2016/08/Meal-prep-1-final.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .meal-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-600">NutriPlan</h1>
+            <div>
+                <button id="planButton" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-full transition duration-300">
+                    Get Your Meal Plan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Personalized Nutrition Plans</h2>
+            <p class="text-xl mb-8">Get customized meal recommendations based on your preferences and goals</p>
+            <button id="heroPlanButton" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                Start Your Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Meal Plan Section (Initially Hidden) -->
+    <section id="mealPlanSection" class="py-16 px-4 hidden">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Create Your Personalized Meal Plan</h2>
+            
+            <!-- User Input Form -->
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mb-12">
+                <h3 class="text-xl font-semibold mb-6 text-gray-700">Tell us about yourself</h3>
+                
+                <form id="userForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Age</label>
+                            <input type="number" id="age" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required min="1" max="120">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Weight (kg)</label>
+                            <input type="number" id="weight" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required min="1" max="300">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Height (cm)</label>
+                            <input type="number" id="height" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required min="50" max="250">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Dietary Preference</label>
+                            <select id="dietPreference" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                                <option value="">Select Preference</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="non-vegetarian">Non-Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Meals per day</label>
+                        <select id="mealsPerDay" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                            <option value="3">3 meals</option>
+                            <option value="4">4 meals</option>
+                            <option value="5">5 meals</option>
+                            <option value="6">6 meals</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Goal</label>
+                        <select id="goal" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                            <option value="weight_loss">Weight Loss</option>
+                            <option value="weight_maintenance">Weight Maintenance</option>
+                            <option value="muscle_gain">Muscle Gain</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-md transition duration-300">
+                        Generate My Plan
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Meal Plan Results (Initially Hidden) -->
+            <div id="mealPlanResults" class="hidden">
+                <h3 class="text-2xl font-semibold mb-8 text-center text-gray-800">Your Personalized Meal Plan</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Breakfast -->
+                    <div class="meal-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <img src="data:image/jpeg;base64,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" alt="Nutritious breakfast with eggs, avocado, and whole grain toast arranged artfully on a plate" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-xl mb-2 text-gray-800">Breakfast</h4>
+                            <p id="breakfastMeal" class="text-gray-600 mb-4">Overnight oats with berries and nuts</p>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <span><i class="fas fa-fire text-orange-500"></i> 350 kcal</span>
+                                <span><i class="fas fa-clock text-blue-500"></i> 10 min prep</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lunch -->
+                    <div class="meal-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYCPguX2zEeS8oCqwlsUouKNDuwz99fdv9kQ&s" alt="Fresh salad bowl with grilled chicken, mixed greens, cherry tomatoes, and cucumber" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-xl mb-2 text-gray-800">Lunch</h4>
+                            <p id="lunchMeal" class="text-gray-600 mb-4">Quinoa salad with grilled vegetables</p>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <span><i class="fas fa-fire text-orange-500"></i> 450 kcal</span>
+                                <span><i class="fas fa-clock text-blue-500"></i> 20 min prep</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dinner -->
+                    <div class="meal-card bg-white rounded-lg overflow-hidden shadow-md">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDt0mw12pISvsPhbng0xmNMt9ZNNZ80KjafQ&s" alt="Grilled salmon fillet with steamed broccoli and roasted sweet potatoes" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-semibold text-xl mb-2 text-gray-800">Dinner</h4>
+                            <p id="dinnerMeal" class="text-gray-600 mb-4">Baked chicken with roasted vegetables</p>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <span><i class="fas fa-fire text-orange-500"></i> 500 kcal</span>
+                                <span><i class="fas fa-clock text-blue-500"></i> 30 min prep</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nutrition Video -->
+                <div class="mt-12 bg-white rounded-lg shadow-md p-6">
+                    <h4 class="font-semibold text-xl mb-4 text-gray-800">Healthy Eating Tips</h4>
+                    <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-play-circle text-5xl text-green-600 mb-4" >
+                            </i>
+                            <p class="text-gray-600" >Video: Meal prep strategies for busy people</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navigate to meal plan section when button is clicked
+        document.getElementById('planButton').addEventListener('click', function() {
+            document.getElementById('mealPlanSection').classList.remove('hidden');
+            document.getElementById('mealPlanSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('heroPlanButton').addEventListener('click', function() {
+            document.getElementById('mealPlanSection').classList.remove('hidden');
+            document.getElementById('mealPlanSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Handle form submission
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const age = document.getElementById('age').value;
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const dietPreference = document.getElementById('dietPreference').value;
+            const mealsPerDay = document.getElementById('mealsPerDay').value;
+            const goal = document.getElementById('goal').value;
+            
+            // Generate meal plan based on inputs (simplified example)
+            generateMealPlan(age, weight, height, dietPreference, mealsPerDay, goal);
+            
+            // Show results
+            document.getElementById('mealPlanResults').classList.remove('hidden');
+            document.getElementById('mealPlanResults').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        function generateMealPlan(age, weight, height, dietPreference, mealsPerDay, goal) {
+            // Simplified meal generation logic
+            // In a real application, this would connect to a more sophisticated algorithm or API
+            
+            let breakfast, lunch, dinner;
+            
+            if (dietPreference === 'vegetarian') {
+                breakfast = "Overnight oats with berries, chia seeds, and almond butter";
+                lunch = "Mediterranean quinoa bowl with chickpeas, cucumber, and feta";
+                dinner = "Vegetable stir-fry with tofu and brown rice";
+            } else if (dietPreference === 'vegan') {
+                breakfast = "Smoothie bowl with banana, spinach, and plant-based protein";
+                lunch = "Lentil soup with whole grain bread";
+                dinner = "Vegan chili with avocado and cornbread";
+            } else {
+                breakfast = "Scrambled eggs with avocado and whole grain toast";
+                lunch = "Grilled chicken salad with mixed greens and vinaigrette";
+                dinner = "Baked salmon with roasted sweet potatoes and asparagus";
+            }
+            
+            // Adjust based on goal
+            if (goal === 'weight_loss') {
+                breakfast += " (reduced portion)";
+                lunch += " (light dressing)";
+                dinner += " (steamed vegetables)";
+            } else if (goal === 'muscle_gain') {
+                breakfast += " (extra protein)";
+                lunch += " (double protein portion)";
+                dinner += " (extra serving)";
+            }
+            
+            // Update DOM with generated meals
+            document.getElementById('breakfastMeal').textContent = breakfast;
+            document.getElementById('lunchMeal').textContent = lunch;
+            document.getElementById('dinnerMeal').textContent = dinner;
+        }
+    </script>
+</body>
+</html>

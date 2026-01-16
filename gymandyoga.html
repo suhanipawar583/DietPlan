@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym & Yoga Awareness - Healthy Life in Indore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background: linear-gradient(rgba(76, 175, 80, 0.8), rgba(0, 150, 136, 0.8)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #4CAF50;
+        }
+
+        .awareness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .location-card:hover {
+            transform: scale(1.02);
+        }
+
+        .location-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .location-content {
+            padding: 1.5rem;
+        }
+
+        .location-card h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .location-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .location-card .address {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .location-card .contact {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .filter-btns {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #45a049;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 2rem;
+            background: white;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(76, 175, 80, 0.8);
+            color: white;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: #4CAF50;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <h1>Gym & Yoga for a Healthy Life</h1>
+        <p>Embrace fitness through gym workouts and yoga practices. Discover benefits and local centers in Indore to start your journey towards wellness.</p>
+    </header>
+
+    <section id="awareness">
+        <h2>Gym and Yoga Awareness</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">Regular gym and yoga activities promote physical strength, mental clarity, and overall health. Here's why you should incorporate them into your routine.</p>
+        
+        <div class="carousel">
+            <button class="carousel-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-inner" id="carouselInner">
+                <div class="carousel-slide">
+                    <img src="https://plus.unsplash.com/premium_photo-1670505062582-fdaa83c23c9e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Zml0bmVzc3xlbnwwfHwwfHx8MA%3D%3D" alt="Gym Benefits">
+                    <h3>Gym Workouts</h3>
+                    <p>Build muscle, improve cardiovascular health, and boost metabolism. Aim for 3-5 sessions per week with a mix of cardio and strength training.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.everydayhealth.com/images/healthy-living/fitness/all-about-yoga-mega-722x406.jpg?sfvrsn=c26482ac_3" alt="Yoga Benefits">
+                    <h3>Yoga Practices</h3>
+                    <p>Enhance flexibility, reduce stress, and improve balance. Yoga fosters mindfulness and is suitable for all ages and fitness levels.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://theyogainstituteprod.s3.ap-south-1.amazonaws.com/uploads/2018/11/Fitness-Yoga-1-1.jpg" alt="Combined Benefits">
+                    <h3>Combined Approach</h3>
+                    <p>Pairing gym and yoga leads to holistic fitness. It supports weight management, better sleep, and a stronger immune system.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mental Health">
+                    <h3>Mental Wellness</h3>
+                    <p>Both activities release endorphins, combating anxiety and depression. Start small and stay consistent for long-term benefits.</p>
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="awareness-grid">
+            <div class="card">
+                <i class="fas fa-dumbbell"></i>
+                <div class="card-content">
+                    <h3>Strength Training</h3>
+                    <p>Gym routines like weightlifting increase bone density and prevent injuries.</p>
+                </div>
+            </div>
+            <div class="card">
+                <i class="fas fa-heartbeat"></i>
+                <div class="card-content">
+                    <h3>Cardio Health</h3>
+                    <p>Running or cycling improves heart function and endurance.</p>
+                </div>
+            </div>
+            <div class="card">
+                <i class="fas fa-child-reaching"></i>
+                <div class="card-content">
+                    <h3>Yoga for Flexibility</h3>
+                    <p>Poses like downward dog enhance mobility and posture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations">
+        <h2>Gym & Yoga Centers in Indore</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">Explore top-rated gyms and yoga studios in Indore. Filter by type for easier discovery.</p>
+        
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterLocations('all')">All</button>
+            <button class="filter-btn" onclick="filterLocations('gym')">Gyms</button>
+            <button class="filter-btn" onclick="filterLocations('yoga')">Yoga</button>
+        </div>
+
+        <div class="locations-grid">
+            <div class="location-card" data-type="gym">
+                <img src="https://content.jdmagicbox.com/comp/indore/i3/0731px731.x731.170117220041.e1i3/catalogue/gold-s-gym-bhawar-kuan-indore-gyms-zmnp6n0x1s-250.jpg" alt="Gold's Gym">
+                <div class="location-content">
+                    <h3>Gold's Gym</h3>
+                    <p class="address">Vijay Nagar, Indore - 452010</p>
+                    <p class="contact">Phone: +91-731-1234567 | Email: info@goldsgymindore.com</p>
+                    <p>Modern equipment, personal trainers, and group classes available.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="yoga">
+                <img src="data:image/jpeg;base64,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" alt="Art of Living Yoga Center">
+                <div class="location-content">
+                    <h3>Art of Living Yoga Center</h3>
+                    <p class="address">Palasia, Indore - 452001</p>
+                    <p class="contact">Phone: +91-731-2345678 | Email: yoga@artoflivingindore.org</p>
+                    <p>Sudharshan Kriya and meditation sessions for stress relief.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="gym">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_LfENQphA_VVunou-iUMTzZx15mHyHwwmlA&s" alt="Cult.fit">
+                <div class="location-content">
+                    <h3>Cult.fit (formerly Cult)</h3>
+                    <p class="address">AB Road, Indore - 452008</p>
+                    <p class="contact">Phone: +91-731-3456789 | Email: support@cult.fit</p>
+                    <p>High-intensity workouts, Zumba, and yoga hybrids.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="yoga">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlix03sp61pgSX5tQSqKC4SvVzZX7xf5Ss4A&s" alt="Indore Yoga Studio">
+                <div class="location-content">
+                    <h3>Indore Yoga Studio</h3>
+                    <p class="address">Scheme No. 54, Indore - 452010</p>
+                    <p class="contact">Phone: +91-731-4567890 | Email: info@indoreyoga.com</p>
+                    <p>Hatha and Vinyasa classes for beginners and advanced practitioners.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="gym">
+                <img src="https://fayda.app/webroot/uploads/shop/images/1650519082_723.jpg" alt="Fitness First">
+                <div class="location-content">
+                    <h3>Fitness First</h3>
+                    <p class="address">Malviya Nagar, Indore - 452002</p>
+                    <p class="contact">Phone: +91-731-5678901 | Email: indore@fitnessfirst.com</p>
+                    <p>State-of-the-art gym with spa and nutrition counseling.</p>
+                </div>
+            </div>
+             <div class="location-card" data-type="gym">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVua6LHDp0eDfas33goc-L652WzIhWiANd-Q&s" alt="Talwalkars Gym">
+                <div class="location-content">
+                    <h3>Talwalkars Gym</h3>
+                    <p class="address">Sayaji Nagar, Indore - 452016</p>
+                    <p class="contact">Phone: +91-731-6789012 | Email: indore@talwalkars.net</p>
+                    <p>Comprehensive fitness programs including aerobics and personal training.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="yoga">
+                <img src="https://i.ytimg.com/vi/1DRTnE6PxIo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDgvHisOjIqE7IvvX_ewqLAg_zHmA" alt="Iyengar Yoga Center">
+                <div class="location-content">
+                    <h3>Iyengar Yoga Center</h3>
+                    <p class="address">Rajwada, Indore - 452001</p>
+                    <p class="contact">Phone: +91-731-7890123 | Email: iyengar@indoreyoga.in</p>
+                    <p>Focus on alignment and props for precise yoga postures, ideal for therapeutic benefits.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="gym">
+                <img src="https://content.jdmagicbox.com/comp/ambala/z9/9999px171.x171.201224185645.p6z9/catalogue/the-power-gym-ambala-09vacu1ii6.jpg" alt="Power Gym">
+                <div class="location-content">
+                    <h3>Power Gym</h3>
+                    <p class="address">Bhawarkua, Indore - 452014</p>
+                    <p class="contact">Phone: +91-731-8901234 | Email: powergym@indorefit.com</p>
+                    <p>Affordable gym with free weights, cardio machines, and motivational coaching.</p>
+                </div>
+            </div>
+            <div class="location-card" data-type="yoga">
+                <img src="https://patanjaliwellness.com/assets/images/Gallery-img/Hyderabad/reception.jpeg" alt="Patanjali Yoga Center">
+                <div class="location-content">
+                    <h3>Patanjali Yoga Center</h3>
+                    <p class="address">Nipania, Indore - 452012</p>
+                    <p class="contact">Phone: +91-731-9012345 | Email: patanjali@yogaindo.org</p>
+                    <p>Traditional yoga with pranayama and ayurvedic wellness integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Gym & Yoga Awareness Indore. All rights reserved. | Verify addresses and contact details before visiting. Consult professionals for fitness plans.</p>
+    </footer>
+
+    <script>
+        // JavaScript for Dynamics
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            const offset = -currentSlide * 100;
+            document.getElementById('carouselInner').style.transform = `translateX(${offset}%)`;
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Filter functionality for locations
+        function filterLocations(type) {
+            const cards = document.querySelectorAll('.location-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .location-card, .carousel-slide').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

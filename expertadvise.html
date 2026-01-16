@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Living Guide - Expert Advice, Meal Plans & Tips</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 128, 0, 0.8), rgba(34, 139, 34, 0.8)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #228B22;
+        }
+
+        .advice-grid, .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: #228B22;
+            margin-bottom: 1rem;
+        }
+
+        .meal-plan {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .meal-day {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f0f8f0;
+            border-radius: 5px;
+        }
+
+        .tips-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 2rem;
+            background: white;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(34, 139, 34, 0.8);
+            color: white;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: #228B22;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <h1>Welcome to Healthy Living</h1>
+        <p>Discover expert advice on nutritious foods, balanced meal plans, and essential tips for a vibrant, healthy life.</p>
+    </header>
+
+    <section id="advice">
+        <h2>Expert Advice on Healthy Food</h2>
+        <div class="advice-grid">
+            <div class="card">
+                <img src="https://www.kent.co.in/blog/wp-content/uploads/2017/09/National-Nutrition-Week.jpg" alt="Balanced Diet">
+                <div class="card-content">
+                    <h3>Balanced Nutrition</h3>
+                    <p>Experts recommend a diet rich in fruits, vegetables, whole grains, and lean proteins. Aim for variety to ensure all essential nutrients are covered, reducing the risk of chronic diseases.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hydration">
+                <div class="card-content">
+                    <h3>Stay Hydrated</h3>
+                    <p>Water is vital for digestion, nutrient absorption, and overall health. Nutritionists advise drinking at least 8 glasses a day, more if you're active.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.asweetpeachef.com/wp-content/uploads/2019/05/How-to-Portion-Control-for-Weight-Loss_square.jpg" alt="Portion Control">
+                <div class="card-content">
+                    <h3>Portion Control</h3>
+                    <p>Even healthy foods can lead to weight gain if overeaten. Use smaller plates and listen to your body's hunger cues for mindful eating.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mealplan">
+        <h2>Proper 7-Day Meal Plan</h2>
+        <div class="meal-plan">
+            <div class="meal-day">
+                <h3>Day 1: Breakfast - Oatmeal with Berries</h3>
+                <p>1/2 cup oats, fresh berries, almonds. (High in fiber and antioxidants)</p>
+            </div>
+            <div class="meal-day">
+                <h3>Day 1: Lunch - Grilled Chicken Salad</h3>
+                <p>Mixed greens, grilled chicken, avocado, olive oil dressing. (Protein-packed and refreshing)</p>
+            </div>
+            <div class="meal-day">
+                <h3>Day 1: Dinner - Baked Salmon with Quinoa</h3>
+                <p>Salmon fillet, quinoa, steamed broccoli. (Omega-3s for heart health)</p>
+            </div>
+            <!-- Repeat for other days or make dynamic with JS if needed -->
+            <div class="meal-day">
+                <h3>Day 2: Breakfast - Greek Yogurt Parfait</h3>
+                <p>Greek yogurt, granola, honey. (Probiotics for gut health)</p>
+            </div>
+            <div class="meal-day">
+                <h3>Day 2: Lunch - Veggie Wrap</h3>
+                <p>Whole wheat wrap with hummus, veggies, feta. (Plant-based energy)</p>
+            </div>
+            <div class="meal-day">
+                <h3>Day 2: Dinner - Stir-Fried Tofu with Veggies</h3>
+                <p>Tofu, bell peppers, brown rice. (Balanced vegetarian option)</p>
+            </div>
+            <!-- Add more days similarly for completeness -->
+            <p><em>Note: Customize based on calorie needs. Consult a nutritionist for personalization.</em></p>
+        </div>
+    </section>
+
+    <section id="tips">
+        <h2>Tips for a Healthy Life and Food Habits</h2>
+        <div class="tips-carousel">
+            <button class="carousel-btn prev" onclick="changeSlide(-1)">&#8249;</button>
+            <div class="carousel-inner" id="carouselInner">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Exercise Tip">
+                    <h3>Exercise Regularly</h3>
+                    <p>Incorporate 30 minutes of daily activity like walking or yoga to boost metabolism and mental health.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sleep Tip">
+                    <h3>Prioritize Sleep</h3>
+                    <p>Aim for 7-9 hours of quality sleep nightly. It regulates hunger hormones and supports recovery.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mindful Eating">
+                    <h3>Practice Mindful Eating</h3>
+                    <p>Eat slowly, without distractions, to improve digestion and enjoy your meals more fully.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Limit Processed Foods">
+                    <h3>Limit Processed Foods</h3>
+                    <p>Opt for whole foods over packaged items to avoid hidden sugars and preservatives.</p>
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="changeSlide(1)">&#8250;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Healthy Living Guide. All rights reserved. | Consult professionals for personalized advice.</p>
+    </footer>
+
+    <script>
+        // JavaScript for Dynamics
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            const offset = -currentSlide * 100;
+            document.getElementById('carouselInner').style.transform = `translateX(${offset}%)`;
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Add fade-in animation on scroll (optional enhancement)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .meal-day, .carousel-slide').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

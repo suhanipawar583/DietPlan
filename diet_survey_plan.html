@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personalized Indian Diet Plan</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      background-color: #f7f7f7;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+    #container {
+      background: white;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    .chatbot-icon {
+      font-size: 48px;
+      background-color: #47c0c0;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .question-text {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .option {
+      border: 1.8px solid #ccc;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+    .option:hover {
+      border-color: #47c0c0;
+      background-color: #e7f5f5;
+    }
+    .option.selected {
+      background-color: #d8f1f1;
+      border-color: #47c0c0;
+    }
+    .option span.icon {
+      font-size: 1.3rem;
+    }
+    #nextBtn {
+      width: 100%;
+      background-color: #111;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s;
+    }
+    #nextBtn:disabled {
+      background-color: #777;
+      cursor: not-allowed;
+    }
+    #result {
+      white-space: pre-wrap;
+      text-align: left;
+      margin-top: 1rem;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+      background-color: #f0f0f0;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div class="chatbot-icon" aria-label="Chatbot">🤖</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsContainer"></div>
+    <button id="nextBtn" disabled>Next</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What's your main goal?",
+        inputType: "single",
+        options: [
+          { icon: "📉", label: "Lose weight", value: "weight_loss" },
+          { icon: "👀", label: "Maintain weight", value: "maintenance" },
+          { icon: "📈", label: "Gain weight", value: "weight_gain" },
+          { icon: "💪", label: "Build muscle", value: "muscle_gain" },
+          { icon: "💬", label: "Something else", value: "other" }
+        ]
+      },
+      {
+        question: "Do you have any dietary preferences?",
+        inputType: "multi",
+        options: [
+          { icon: "🥦", label: "Vegetarian", value: "vegetarian" },
+          { icon: "🌱", label: "Vegan", value: "vegan" },
+          { icon: "🚫🌾", label: "Gluten-Free", value: "gluten_free" },
+          { icon: "❌", label: "None", value: "none" }
+        ]
+      },
+      {
+        question: "How active are you?",
+        inputType: "single",
+        options: [
+          { icon: "🛋️", label: "Low", value: "low" },
+          { icon: "🚶", label: "Moderate", value: "moderate" },
+          { icon: "🏃‍♂️", label: "High", value: "high" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("container");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultDiv = document.getElementById("result");
+
+    let currentQuestionIndex = 0;
+    const answers = {};
+
+    function renderQuestion() {
+      nextBtn.disabled = true;
+      resultDiv.textContent = "";
+      const question = questions[currentQuestionIndex];
+      questionText.textContent = question.question;
+      optionsContainer.innerHTML = "";
+
+      question.options.forEach((opt) => {
+        const optionDiv = document.createElement("div");
+        optionDiv.classList.add("option");
+        optionDiv.tabIndex = 0;
+        optionDiv.setAttribute(
+          "role",
+          question.inputType === "single" ? "radio" : "checkbox"
+        );
+        optionDiv.setAttribute("aria-checked", "false");
+        optionDiv.dataset.value = opt.value;
+
+        const iconSpan = document.createElement("span");
+        iconSpan.classList.add("icon");
+        iconSpan.textContent = opt.icon;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.label;
+
+        optionDiv.appendChild(iconSpan);
+        optionDiv.appendChild(labelSpan);
+
+        optionDiv.addEventListener("click", () => {
+          if (question.inputType === "single") {
+            [...optionsContainer.children].forEach((ch) => {
+              ch.classList.remove("selected");
+              ch.setAttribute("aria-checked", "false");
+            });
+            optionDiv.classList.add("selected");
+            optionDiv.setAttribute("aria-checked", "true");
+            answers[question.question] = opt.value;
+            nextBtn.disabled = false;
+          } else {
+            optionDiv.classList.toggle("selected");
+            const selectedOptions = [...optionsContainer.children].filter((ch) =>
+              ch.classList.contains("selected")
+            );
+            selectedOptions.forEach((ch) => ch.setAttribute("aria-checked", "true"));
+            [...optionsContainer.children]
+              .filter((ch) => !ch.classList.contains("selected"))
+              .forEach((ch) => ch.setAttribute("aria-checked", "false"));
+            if (selectedOptions.length > 0) {
+              answers[question.question] = selectedOptions.map(
+                (ch) => ch.dataset.value
+              );
+              nextBtn.disabled = false;
+            } else {
+              delete answers[question.question];
+              nextBtn.disabled = true;
+            }
+          }
+        });
+
+        optionDiv.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            optionDiv.click();
+          }
+        });
+
+        optionsContainer.appendChild(optionDiv);
+      });
+
+      const previousAns = answers[question.question];
+      if (previousAns) {
+        if (question.inputType === "single") {
+          [...optionsContainer.children].forEach((ch) => {
+            if (ch.dataset.value === previousAns) {
+              ch.classList.add("selected");
+              ch.setAttribute("aria-checked", "true");
+              nextBtn.disabled = false;
+            }
+          });
+        } else if (Array.isArray(previousAns)) {
+          [...optionsContainer.children].forEach((ch) => {
+            if (previousAns.includes(ch.dataset.value)) {
+              ch.classList.add("selected");
+              ch.setAttribute("aria-checked", "true");
+              nextBtn.disabled = false;
+            }
+          });
+        }
+      }
+    }
+
+    function generateMonthlyDietPlan(goal, preferences, activity) {
+      function adaptForPreferences(meal, prefs) {
+        if (prefs.includes("vegan")) {
+          return meal
+            .replace(/paneer/gi, "tofu")
+            .replace(/curd|yogurt|milk/gi, "plant-based alternatives")
+            .replace(/ghee/gi, "oil or vegan butter")
+            .replace(/egg/gi, "besan chilla")
+            .replace(/chicken|fish|egg/gi, "tofu or chickpeas");
+        }
+        if (prefs.includes("vegetarian")) {
+          return meal.replace(/chicken|fish|egg/gi, "paneer or legumes");
+        }
+        if (prefs.includes("gluten_free")) {
+          return meal
+            .replace(/roti|chapati|naan|paratha|poori/gi, "millet roti or rice")
+            .replace(/dosa/gi, "rice dosa or millet-based dosa")
+            .replace(/idli/gi, "rice idli or millet idli");
+        }
+        return meal;
+      }
+
+      const dietPlans = {
+        weight_loss: [
+          {
+            breakfast: `Vegetable upma with a cup of green tea`,
+            lunch: `Brown rice, dal tadka, mixed vegetable sabzi, curd`,
+            dinner: `Grilled tandoori chicken or paneer, salad, and moong dal soup`,
+            snacks: `Roasted chana or nuts (almonds/walnuts)`,
+          },
+          {
+            breakfast: `Moong dal chilla with mint chutney`,
+            lunch: `Quinoa pulao with mixed veggies and cucumber raita`,
+            dinner: `Palak paneer with 2 millet rotis, carrot-beetroot salad`,
+            snacks: `Buttermilk or coconut water`,
+          },
+          {
+            breakfast: `Poha with peanuts and lemon`,
+            lunch: `Vegetable khichdi with papad and fresh salad`,
+            dinner: `Grilled fish or tofu with steamed broccoli and millet roti`,
+            snacks: `Slices of guava or pomegranate`,
+          },
+          {
+            breakfast: `Idli with sambar and coconut chutney`,
+            lunch: `Chapati with bottle gourd curry and dal`,
+            dinner: `Mixed vegetable stir-fry with brown rice`,
+            snacks: `Fruit smoothie or fresh fruit bowl`,
+          },
+          {
+            breakfast: `Oats porridge with nuts and honey`,
+            lunch: `Rajma curry with brown rice and kachumber salad`,
+            dinner: `Chicken curry or chole with millet roti`,
+            snacks: `Sprouted moong salad`,
+          },
+          {
+            breakfast: `Whole wheat paratha stuffed with methi, curd`,
+            lunch: `Vegetable sambar with idiyappam (string hoppers)`,
+            dinner: `Roti, dal makhani, and green salad`,
+            snacks: `Roasted pumpkin seeds or sunflower seeds`,
+          },
+          {
+            breakfast: `Besan chilla with coriander chutney`,
+            lunch: `Palak dal with brown rice and carrot salad`,
+            dinner: `Grilled shrimp or grilled paneer tikka`,
+            snacks: `Chaas (spiced buttermilk)`,
+          },
+          {
+            breakfast: `Dhokla with green chutney`,
+            lunch: `Vegetable biryani with raita made from curd or vegan yogurt`,
+            dinner: `Mixed dal with 2 millet rotis and sautéed greens`,
+            snacks: `Fresh fruit like apple or banana`,
+          },
+        ],
+        muscle_gain: [
+          {
+            breakfast: `Besan cheela with paneer filling and a glass of milk`,
+            lunch: `Brown rice with rajma, vegetable sabzi, and plain curd`,
+            dinner: `Grilled chicken breast or paneer tikka with salad`,
+            snacks: `Mixed nuts and roasted chana`,
+          },
+          {
+            breakfast: `Masala oats with veggies and 2 boiled eggs or tofu scramble`,
+            lunch: `Quinoa salad with chickpeas, cucumber, and tomato`,
+            dinner: `Palak chicken curry or palak paneer, millet roti`,
+            snacks: `Protein smoothie with banana and peanut butter`,
+          },
+          {
+            breakfast: `Poha with peanuts and sprouts`,
+            lunch: `Chapati with moong dal and green beans sabzi`,
+            dinner: `Fish curry or tofu stir-fry, brown rice`,
+            snacks: `Cottage cheese (paneer) cubes with black pepper`,
+          },
+          {
+            breakfast: `Multigrain paratha with curd and pickle`,
+            lunch: `Chicken biryani or vegetable pulao with raita`,
+            dinner: `Dal tadka, mixed vegetable sabzi, and 2 chapatis`,
+            snacks: `Boiled eggs or sprout salad`,
+          },
+          {
+            breakfast: `Idli with sambhar and coconut chutney`,
+            lunch: `Rajma curry with peanut salad`,
+            dinner: `Grilled salmon or tofu with stir-fried veggies`,
+            snacks: `Handful of almonds and walnuts`,
+          },
+          {
+            breakfast: `Upma with mixed vegetables and chutney`,
+            lunch: `Vegetable khichdi with papad and salad`,
+            dinner: `Chicken tikka or paneer tikka with steamed veggies`,
+            snacks: `Protein shake or lassi`,
+          },
+          {
+            breakfast: `Egg bhurji or tofu scramble with roti`,
+            lunch: `Masoor dal with chapatis and vegetable curry`,
+            dinner: `Fish curry or chole with brown rice`,
+            snacks: `Fruit bowl with nuts`,
+          },
+          {
+            breakfast: `Millet porridge with nuts and honey`,
+            lunch: `Paneer curry with 2 chapatis and green salad`,
+            dinner: `Chicken stew or vegetable stew with rice`,
+            snacks: `Buttermilk or roasted seeds`,
+          },
+        ],
+        weight_gain: [
+          {
+            breakfast: `Aloo paratha with butter and curd`,
+            lunch: `Chicken biryani with raita and salad`,
+            dinner: `Paneer butter masala with naan`,
+            snacks: `Lassi with dry fruits`,
+          },
+          {
+            breakfast: `Bread omelette or tofu scramble with fruit juice`,
+            lunch: `Chole bhature with salad`,
+            dinner: `Mutton curry with steamed rice`,
+            snacks: `Banana shake with peanut butter`,
+          },
+          {
+            breakfast: `Puri with aloo sabzi and halwa`,
+            lunch: `Fish curry with rice and dal fry`,
+            dinner: `Paneer tikka with vegetable pulao`,
+            snacks: `Mixed nuts and dates`,
+          },
+          {
+            breakfast: `Vegetable dosa with coconut chutney and sambar`,
+            lunch: `Butter chicken with garlic naan`,
+            dinner: `Dal makhani with butter roti`,
+            snacks: `Milkshake with oats and almonds`,
+          },
+          {
+            breakfast: `Masala paratha with curd and pickle`,
+            lunch: `Rajma chawal with salad`,
+            dinner: `Kadai paneer with naan`,
+            snacks: `Dates and nuts smoothie`,
+          },
+          {
+            breakfast: `Egg sandwich or tofu sandwich with juice`,
+            lunch: `Mutton biryani with raita`,
+            dinner: `Fish curry with rice`,
+            snacks: `Paneer cubes with chat masala`,
+          },
+          {
+            breakfast: `Semiya upma with coconut chutney`,
+            lunch: `Chole with bhature`,
+            dinner: `Chicken stew or paneer bhurji with chapati`,
+            snacks: `Banana and peanut butter shake`,
+          },
+          {
+            breakfast: `Aloo poha with lemon and peanuts`,
+            lunch: `Vegetable pulao with raita`,
+            dinner: `Dal fry with chapati and salad`,
+            snacks: `Lassi or buttermilk`,
+          },
+          {
+            breakfast: `Oats and banana smoothie`,
+            lunch: `Rajma curry with brown rice`,
+            dinner: `Grilled chicken or tofu with sauteed vegetables`,
+            snacks: `Trail mix with nuts and dried fruits`,
+          },
+          {
+            breakfast: `Vegetable omelette or tofu scramble`,
+            lunch: `Paneer bhurji with roti`,
+            dinner: `Fish curry with steamed rice`,
+            snacks: `Milkshake with almonds`,
+          },
+          {
+            breakfast: `Besan chilla with chutney`,
+            lunch: `Vegetable biryani with raita`,
+            dinner: `Chicken stew with rice`,
+            snacks: `Roasted chana and nuts`,
+          },
+          {
+            breakfast: `Puri with potato curry`,
+            lunch: `Chickpea salad with lemon and onions`,
+            dinner: `Paneer tikka masala with naan`,
+            snacks: `Fruit bowl with nuts`,
+          },
+        ],
+        maintenance: [
+          {
+            breakfast: `Idli with sambar and coconut chutney`,
+            lunch: `Chapati with vegetable curry and dal`,
+            dinner: `Rice with rajma and salad`,
+            snacks: `Fruits or sprouts salad`,
+          },
+          {
+            breakfast: `Oats and fruit smoothie`,
+            lunch: `Khichdi with mixed veggies and raita`,
+            dinner: `Grilled fish or paneer with steamed vegetables`,
+            snacks: `Roasted nuts or buttermilk`,
+          },
+          {
+            breakfast: `Poha with peanuts and lemon`,
+            lunch: `Chapati with palak dal and mixed sabzi`,
+            dinner: `Brown rice with chicken curry or tofu stir fry`,
+            snacks: `Fresh fruit or yogurt`,
+          },
+          {
+            breakfast: `Besan chilla with green chutney`,
+            lunch: `Vegetable pulao with cucumber salad`,
+            dinner: `Chapati with dal tadka and bhindi sabzi`,
+            snacks: `Coconut water or fresh fruit`,
+          },
+          {
+            breakfast: `Masala oats with veggies`,
+            lunch: `Rajma curry with brown rice`,
+            dinner: `Fish curry with vegetable stir-fry`,
+            snacks: `Fruit salad or nuts`,
+          },
+          {
+            breakfast: `Multigrain paratha with cucumber raita`,
+            lunch: `Vegetable sambar with idli`,
+            dinner: `Chicken stew with rice or millet roti`,
+            snacks: `Buttermilk or chaas`,
+          },
+          {
+            breakfast: `Scrambled eggs or tofu bhurji`,
+            lunch: `Chapati with dal and green beans`,
+            dinner: `Paneer curry with millet roti`,
+            snacks: `Roasted chana or sprouts`,
+          },
+          {
+            breakfast: `Dosa with sambar and chutney`,
+            lunch: `Vegetable biryani with raita`,
+            dinner: `Dal makhani with brown rice`,
+            snacks: `Fresh fruits or juices`,
+          },
+        ],
+      };
+
+      const totalWeeks = 12;
+      let basePlan = dietPlans[goal] || dietPlans["maintenance"];
+
+      while (basePlan.length < totalWeeks) basePlan = basePlan.concat(basePlan);
+      basePlan = basePlan.slice(0, totalWeeks);
+
+      let dietText = `### Your Customized ${goal.replace(/_/g, " ").toUpperCase()} Diet Plan (Indian Cuisine) ###\n\n`;
+      if (preferences.length > 0) {
+        dietText += `Dietary Preferences: ${preferences.join(", ")}\n`;
+      }
+      dietText += `Activity Level: ${activity.charAt(0).toUpperCase() + activity.slice(1)}\n\n`;
+
+      if (activity === "low") {
+        dietText += "Since your activity level is low, control portion sizes and avoid heavy fried foods.\n\n";
+      } else if (activity === "moderate") {
+        dietText += "Maintain balanced meals with moderate portions.\n\n";
+      } else if (activity === "high") {
+        dietText += "With high activity, ensure you consume enough calories and protein to fuel your workouts.\n\n";
+      }
+
+      for (let i = 0; i < totalWeeks; i++) {
+        const w = i + 1;
+        dietText += `Week ${w}:\n`;
+        dietText += `Breakfast: ${adaptForPreferences(basePlan[i].breakfast, preferences)}\n`;
+        dietText += `Lunch: ${adaptForPreferences(basePlan[i].lunch, preferences)}\n`;
+        dietText += `Dinner: ${adaptForPreferences(basePlan[i].dinner, preferences)}\n`;
+        dietText += `Snacks: ${adaptForPreferences(basePlan[i].snacks, preferences)}\n\n`;
+        dietText += "--------------------------\n\n";
+      }
+
+      dietText +=
+        "Tips:\n" +
+        "- Drink plenty of water.\n" +
+        "- Include seasonal fruits and vegetables.\n" +
+        "- Adjust spices and salt to taste.\n" +
+        "- For gluten-free preference, replace wheat-based breads/rotis with millet or rice-based alternatives.\n";
+
+      return dietText;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (nextBtn.disabled) return;
+
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+        nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? "Submit" : "Next";
+      } else {
+        const goalAnswer = answers[questions[0].question];
+        let preferencesAnswer = answers[questions[1].question] || [];
+        if (
+          preferencesAnswer.length === 1 &&
+          preferencesAnswer[0] === "none"
+        ) {
+          preferencesAnswer = [];
+        }
+        const activityAnswer = answers[questions[2].question];
+
+        const plan = generateMonthlyDietPlan(goalAnswer, preferencesAnswer, activityAnswer);
+        questionText.textContent = "Your Monthly Diet Plan";
+        optionsContainer.innerHTML = "";
+        nextBtn.style.display = "none";
+        resultDiv.textContent = plan;
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
